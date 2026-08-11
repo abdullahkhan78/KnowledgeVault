@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #0a0a0f;
+  background-image: linear-gradient(to right, #16161f 1px, transparent 1px),
+    linear-gradient(to bottom, #16161f 1px, transparent 1px);
+  background-size: 40px 40px;
+  min-height: 100vh;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0a0a0f;
+}
+::-webkit-scrollbar-thumb {
+  background: #2e2e3a;
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #6366f1;
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-vault-card/70 backdrop-blur-xl border border-vault-border rounded-2xl shadow-xl;
+  }
+
+  .btn-primary {
+    @apply px-5 py-2.5 rounded-xl font-medium bg-gradient-to-r from-vault-primary to-vault-secondary text-white shadow-glow hover:shadow-lg hover:brightness-110 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply px-5 py-2.5 rounded-xl font-medium bg-vault-surface border border-vault-border text-vault-text hover:border-vault-primary hover:text-white transition-all duration-200;
+  }
+
+  .btn-danger {
+    @apply px-5 py-2.5 rounded-xl font-medium bg-vault-danger/10 border border-vault-danger/40 text-vault-danger hover:bg-vault-danger hover:text-white transition-all duration-200;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-2.5 rounded-xl bg-vault-surface border border-vault-border text-vault-text placeholder-vault-muted focus:outline-none focus:ring-2 focus:ring-vault-primary/60 focus:border-vault-primary transition-all duration-200;
+  }
+
+  .label {
+    @apply block text-sm font-medium text-vault-muted mb-1.5;
+  }
+
+  .section-title {
+    @apply text-2xl md:text-3xl font-bold text-white tracking-tight;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-vault-primary via-vault-secondary to-vault-accent bg-clip-text text-transparent;
+  }
+
+  .badge {
+    @apply px-2.5 py-1 rounded-full text-xs font-semibold;
+  }
+}
